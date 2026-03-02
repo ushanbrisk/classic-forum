@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 经典论坛{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- 分类和排序 -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('main.index', sort='newest') }}"
+                   class="btn btn-outline-primary {{ 'active' if current_sort == 'newest' else '' }}">
+                    <i class="bi bi-clock"></i> 最新
+                </a>
+                <a href="{{ url_for('main.index', sort='hottest') }}"
+                   class="btn btn-outline-primary {{ 'active' if current_sort == 'hottest' else '' }}">
+                    <i class="bi bi-fire"></i> 最热
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('main.index', category=current_category, sort=current_sort) }}"
+                   class="btn btn-sm btn-outline-secondary {{ 'active' if not current_category else '' }}">
+                    全部
+                </a>
+                {% for cat in categories %}
+                <a href="{{ url_for('main.index', category=cat.id, sort=current_sort) }}"
+                   class="btn btn-sm btn-outline-secondary {{ 'active' if current_category == cat.id else '' }}">
+                    {{ cat.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 帖子列表 -->
+    <div class="row">
+        <div class="col-md-12">
+            {% if posts %}
+                {% for post in posts %}
+                <div class="card mb-3 post-card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-10">
+                                <h5 class="card-title">
+                                    <a href="{{ url_for('main.post_detail', post_id=post.id) }}" class="text-decoration-none">
+                                        {{ post.title }}
+                                    </a>
+                                    {% if post.is_locked %}
+                                    <i class="bi bi-lock-fill text-warning" title="已锁定"></i>
+                                    {% endif %}
+                                </h5>
+                                <p class="card-text text-muted">{{ post.content[:100] }}...</p>
+                                <div class="d-flex flex-wrap gap-3 text-muted small">
+                                    <span>
+                                        <i class="bi bi-person"></i>
+                                        <a href="{{ url_for('main.user_profile', user_id=post.author.id) }}" class="text-muted">
+                                            {{ post.author.username }}
+                                        </a>
+                                    </span>
+                                    <span>
+                                        <i class="bi bi-folder"></i>
+                                        <a href="{{ url_for('main.category', category_id=post.category.id) }}" class="text-muted">
+                                            {{ post.category.name }}
+                                        </a>
+                                    </span>
+                                    <span><i class="bi bi-clock"></i> {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                                    <span><i class="bi bi-eye"></i> {{ post.view_count }}</span>
+                                    <span><i class="bi bi-chat"></i> {{ post.reply_count() }}</span>
+                                    <span><i class="bi bi-heart"></i> {{ post.like_count() }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                {% if post.author.avatar %}
+                                <img src="{{ post.author.avatar }}" alt="{{ post.author.username }}"
+                                     class="rounded-circle" width="50" height="50">
+                                {% else %}
+                                <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
+                                     style="width: 50px; height: 50px;">
+                                    <i class="bi bi-person text-white" style="font-size: 24px;"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-chat-square-text display-1 text-muted"></i>
+                    <p class="mt-3 text-muted">暂无帖子，快来发布第一篇吧！</p>
+                    <a href="{{ url_for('main.create_post') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> 发布帖子
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- 分页 -->
+    {% if pagination.pages > 1 %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if pagination.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('main.index', page=pagination.prev_num, category=current_category, sort=current_sort) }}">上一页</a>
+            </li>
+            {% endif %}
+
+            {% for page_num in pagination.iter_pages(left_edge=2, right_edge=2, left_current=2, right_current=2) %}
+                {% if page_num %}
+                    <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+                        <a class="page-link" href="{{ url_for('main.index', page=page_num, category=current_category, sort=current_sort) }}">{{ page_num }}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if pagination.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('main.index', page=pagination.next_num, category=current_category, sort=current_sort) }}">下一页</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,169 @@
+/* Classic Forum - 自定义样式 */
+
+/* 导航栏样式 */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand i {
+    margin-right: 0.5rem;
+}
+
+/* 帖子卡片样式 */
+.post-card {
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post-card:hover {
+    transform: translateY(-2px);
+}
+
+/* 帖子内容 */
+.post-content {
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.post-content p {
+    margin-bottom: 1rem;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 回复样式 */
+.reply-item {
+    position: relative;
+}
+
+.reply-item::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #e9ecef;
+}
+
+.reply-ancestors {
+    background-color: #f8f9fa;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+/* 用户头像 */
+.user-avatar {
+    object-fit: cover;
+    border: 2px solid #dee2e6;
+}
+
+/* 分类标签 */
+.category-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    background-color: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.category-tag:hover {
+    background-color: #dee2e6;
+}
+
+/* 按钮样式 */
+.btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* 通知样式 */
+.notification-unread {
+    background-color: #e7f1ff;
+}
+
+/* 分页样式 */
+.pagination {
+    margin-top: 2rem;
+}
+
+.page-link {
+    border-radius: 4px;
+    margin: 0 2px;
+}
+
+/* 表单样式 */
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* 登录/注册卡片 */
+.auth-card {
+    max-width: 450px;
+}
+
+/* 错误提示 */
+.invalid-feedback {
+    display: block;
+}
+
+/* 加载动画 */
+.loading {
+    text-align: center;
+    padding: 2rem;
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid #dee2e6;
+    border-top-color: #0d6efd;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* 页脚 */
+.footer {
+    border-top: 1px solid #dee2e6;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .post-card {
+        margin-bottom: 0.75rem;
+    }
+
+    .post-content {
+        font-size: 0.9375rem;
+    }
+}
